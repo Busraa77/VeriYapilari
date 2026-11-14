@@ -1,0 +1,72 @@
+public class Yigin{
+    int kapasite=100;
+    int [] s;
+    int p; //eleman sayisi
+
+    public Yigin(){
+        s=new int[kapasite];
+        p=0;
+    }
+
+    public boolean dolumu(){
+        if(p==kapasite)
+            return true;
+        else 
+            return false;
+    }
+
+    public boolean bosmu(){
+        if(p==0)
+            return true;
+        else    
+            return false;
+    }
+
+    //PUSH
+    public int koy(int yeni){
+        if(dolumu()){
+            System.out.println("Yığın dolu");
+            return -1;}
+        s[p] = yeni;
+        p++;
+
+        return 0;
+    }
+
+    //PEEK: En üstteki elemanı göster.
+    public int ust(){
+        if(bosmu()){
+            System.out.println("Stack boş");
+            return -1;
+        }
+        return s[p-1];
+    }
+
+    //POP
+    public int al(){
+        if(bosmu()){
+            System.out.println("Stack boş");
+            return -1;
+        }
+        
+           int id = p-1;
+           p--;
+
+           return s[id]; 
+        
+    }
+}
+
+public static void main(String[]args){
+    Yigin y = new Yigin();
+    if(y.bosmu())
+        System.out.println("Yığın boş");
+
+    //Eleman ekleme
+    y.koy(49);
+    y.koy(20);
+
+    System.out.println("Üstteki elemena" + y.ust());
+
+    System.out.println("Çıkarılan: " + y.al());
+}
