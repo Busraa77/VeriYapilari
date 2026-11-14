@@ -1,0 +1,93 @@
+
+public class Kuyruk {
+
+    int kapasite = 100;
+    int[] dizi;
+    int bas;
+    int son;
+
+    public Kuyruk() {
+        dizi = new int[kapasite];
+        bas = 0;
+        son = -1;
+    }
+
+    public boolean KuyrukBos() {
+        return son < bas;
+    }
+
+    public boolean KuyrukDolu() {
+        return son == kapasite - 1;
+    }
+
+    public void KuyrugaEkle(int yeni) {
+
+        if (KuyrukDolu()) {
+            System.out.println("Kuyruk dolu!");
+            return;
+        }
+
+        son++;
+        dizi[son] = yeni;
+    }
+
+    public int KuyruktanCikar() {
+
+        if (KuyrukBos()) {
+            System.out.println("Kuyruk boş!");
+            return -1;
+        }
+
+        int cikan = dizi[bas];
+        bas++;
+
+        return cikan;
+    }
+
+    public int KuyrukElemanSayisi() {
+        return son - bas + 1;
+    }
+
+    public void KuyrukGoster() {
+
+        if (KuyrukBos()) {
+            System.out.println("Kuyruk boş!");
+            return;
+        }
+
+        for (int i = bas; i <= son; i++) {
+            System.out.print(dizi[i] + " ");
+        }
+
+        System.out.println();
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Kuyruk k = new Kuyruk();
+
+        // Kuyruğa eleman ekleme
+        k.KuyrugaEkle(10);
+        k.KuyrugaEkle(20);
+        k.KuyrugaEkle(30);
+        k.KuyrugaEkle(40);
+
+        System.out.println("Kuyruk:");
+        k.KuyrukGoster();
+
+        // Kuyruktan eleman çıkarma
+        System.out.println("Çıkan eleman: " + k.KuyruktanCikar());
+
+        System.out.println("Yeni kuyruk:");
+        k.KuyrukGoster();
+
+        // Eleman sayısı
+        System.out.println("Eleman sayısı: " + k.KuyrukElemanSayisi());
+
+        // Boş mu?
+        System.out.println("Kuyruk boş mu? " + k.KuyrukBos());
+    }
+}

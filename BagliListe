@@ -186,3 +186,99 @@ public class Liste{
 }
 
 }
+
+
+///////////////////
+public class ListNode{
+    String numara;
+    String adSoyad;
+    double ortalama;
+
+    ListNode sonraki;
+
+    public ListNode(String numara, String adSoyad, double ortalama){
+        this.numara = numara;
+        this.adSoyad=adSoyad;
+        this.ortalama=ortalama;
+        this.sonraki=null;
+    }
+}
+
+public class LinkedList{
+    ListNode headNode;
+    ListNode tailNode;
+
+    public LinkedList(){
+        headNode=null;
+        tailNode=null;
+    }
+
+    public void basaEkle(ListNode yeni){
+        if(headNode == null) {
+            headNode = yeni;
+            tailNode = yeni;
+        }
+        else{
+            yeni.sonraki = headNode;
+            headNode=yeni;
+        }
+    }
+
+    public void sonaEkle(ListNode yeni){
+        if(headNode==null){
+            headNode=yeni;
+            tailNode=yeni;
+        }
+        else{
+            tailNode.sonraki = yeni;
+            tailNode=yeni;
+        }
+    }
+
+    public void siraliEkle(ListNode yeni){
+        if(headNode == null){
+            headNode = yeni;
+            tailNode = yeni;
+            return;
+        }
+
+        if(Integer.parseInt(yeni.numara)< Integer.parseInt(headNode.numara)){
+            yeni.sonraki = headNode;
+            headNode = yeni;
+            return;
+        }
+        ListNode aktif = headNode;
+
+        while (aktif.sonraki != null && Integer.parseInt(aktif.sonraki.numara)<Integer.parseInt(yeni.numara)){
+            aktif=aktif.sonraki;
+        }
+
+        yeni.sonraki = aktif.sonraki;
+        aktif.sonraki = yeni;
+
+        if(yeni.sonraki == null){
+            tailNode=yeni;
+        }
+    }
+
+    public void bastanSil(){
+        if(headNode==null)
+        {
+            System.out.println("Liste boş");
+            return;
+        }
+
+            headNode = headNode.sonraki;
+            if(headNode=null)
+                tailNode=null;
+    }
+
+    public void yazdir(){
+        ListNode aktif = headNode;
+
+        while(aktif != null){
+            System.out.println(aktif.numara + " " + aktif.adSoyad + " " + aktif.ortalama);
+        aktif = aktif.sonraki;
+        }
+    }
+}

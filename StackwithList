@@ -1,113 +1,70 @@
-public class ListNode{
-    String numara;
-    String adSoyad;
-    double ortalama;
 
-    ListNode sonraki;
-
-    public ListNode(String numara, String adSoyad, double ortalama){
-        this.numara = numara;
-        this.adSoyad=adSoyad;
-        this.ortalama=ortalama;
-        this.sonraki=null;
-    }
-}
-
-public class LinkedList{
-    ListNode headNode;
-    ListNode tailNode;
-
-    public LinkedList(){
-        headNode=null;
-        tailNode=null;
-    }
-
-    public void basaEkle(ListNode yeni){
-        if(headNode == null) {
-            headNode = yeni;
-            tailNode = yeni;
-        }
-        else{
-            yeni.sonraki = headNode;
-            headNode=yeni;
-        }
-    }
-
-    public void sonaEkle(ListNode yeni){
-        if(headNode==null){
-            headNode=yeni;
-            tailNode=yeni;
-        }
-        else{
-            tailNode.sonraki = yeni;
-            tailNode=yeni;
-        }
-    }
-
-    public void siraliEkle(ListNode yeni){
-        if(headNode == null){
-            headNode = yeni;
-            tailNode = yeni;
-            return;
-        }
-
-        if(Integer.parseInt(yeni.numara)< Integer.parseInt(headNode.numara)){
-            yeni.sonraki = headNode;
-            headNode = yeni;
-            return;
-        }
-        ListNode aktif = headNode;
-
-        while (aktif.sonraki != null && Integer.parseInt(aktif.sonraki.numara)<Integer.parseInt(yeni.numara)){
-            aktif=aktif.sonraki;
-        }
-
-        yeni.sonraki = aktif.sonraki;
-        aktif.sonraki = yeni;
-
-        if(yeni.sonraki == null){
-            tailNode=yeni;
-        }
-    }
-
-    public void bastanSil(){
-        if(headNode==null)
-        {
-            System.out.println("Liste boş");
-            return;
-        }
-
-            headNode = headNode.sonraki;
-            if(headNode=null)
-                tailNode=null;
-    }
-
-    public void yazdir(){
-        ListNode aktif = headNode;
-
-        while(aktif != null){
-            System.out.println(aktif.numara + " " + aktif.adSoyad + " " + aktif.ortalama);
-        aktif = aktif.sonraki;
-        }
-    }
-}
 
 public class Main{
     public static void main(String [] args){
-        LinkedList liste = new LinkedList();
+        Stack s = new Stack();
 
-        ListNode n1 = new ListNode("101","Ali",75.5);
-        ListNode n1 = new ListNode("102","Ayşe",35.75);
-        ListNode n1 = new ListNode("103","Sude",40.5);
+        s.koy(50);
+        s.koy(60);
 
-        liste.basaEkle(n1);
-        liste.sonaEkle(n2);
-        liste.sonaEkle(n3);
-
-        System.out.println("--------");
-
-        liste.bastanSil();
-        liste.yazdir();
+        System.out.println("Üstteki eleman: " + s.ust());
+        System.out.println("Çıkarılan: " + y.al());
+        y.yazdir();
 
     }
 }
+
+
+public class Stack(){
+    class Node{
+        int veri;
+        Node next;
+
+        Node(int veri){
+            this.veri = veri;
+            this.sonraki = null;
+        }
+    }
+    Node bas = null;
+
+    public boolean bosmu(){
+        return bas==null;
+    }
+
+    //PUSH
+    public void koy(int yeni){
+        Node yeniNode = new Node(yeni);
+        yeniNode.sonraki = bas;
+        bas=yeniNode;
+    }
+
+    //PEEK
+    public int ust(){
+        if(bosmu()){
+            System.out.println("Stack boş");
+            return -1;
+        }
+        return bas.veri;
+    }
+
+    //POP
+    public int al(){
+        if(bosmu()){
+            System.out.println("Stack boş");
+            return -1;
+        }
+        int silinen=bas.veri;
+        bas=bas.sonraki;
+        return silinen;
+    }
+
+    public void yazdir(){
+        Node aktif = bas;
+        while(aktif!=null){
+            System.out.println(aktif.veri);
+            aktif=aktif.sonraki;
+        }
+    }
+    }
+
+

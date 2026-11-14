@@ -1,0 +1,76 @@
+public class Eleman{
+    Eleman ileri;
+    int icerik;
+    
+    public Eleman(int icerik){
+        this.icerik=icerik;
+        ileri=null;
+    }
+}
+
+public class Kuyruk{
+    Eleman bas, son=null;
+
+    boolean KuyrukBos(){
+        if(bas==null)
+            return true;
+        else
+            return false;
+    }
+
+    public void KuyrugaEkle(int n){
+        Eleman e = new Eleman(n);
+        if(!KuyrukBos())
+        {
+            son.ileri=e;
+            son=e;
+        }
+        else{
+            bas=e;
+            son=e;
+        }
+    }
+
+    public int KuyruktanCikar(){
+        Eleman cikacak = son;
+        if(!KuyrukBos()){
+            bas=bas.ileri;
+            if(bas==null){
+                son=null;
+            }
+            return cikacak.icerik;
+        }
+    }
+
+//ilk n eleman ters çevrilecek
+    public void KuyrukElemanTersCevir(Kuyruk k,int n){
+        Yigit y = new Yigit();
+        for(int i =0; i<n;i++){
+            y.YigitaEkle(k.KuyruktanCikar());
+        }
+
+        while(!YigitBos()){
+            k.KuyrugaEkle(y.YigittanCikar());
+        }
+
+        for(int i=0; i<k.KuyrukElemanSayisi()-n;i++){
+            k.KuyrugaEkle(k.KuyruktanCikar());
+        }
+
+        System.out.println("Ters Kuyruk ");
+        k.KuyrukGoster();
+    }
+}
+
+public class Main{
+    public static void main(String[]args){
+        Kuyruk k=new Kuyruk();
+
+        for(int i=1; i<=10;i++){
+            k.KuyrugaEkle(i);
+        }
+        k.KuyrukGoster();
+        k.KuyrukTersCevir(k);
+        k.KuyrukElemanTersCevir(K,4);
+    }
+}
