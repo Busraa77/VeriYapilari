@@ -1,0 +1,243 @@
+public class BST{
+
+    class BSTDugum{
+        int deger;
+        BSTDugum sol;
+        BSTDugum sag;
+
+        public BSTDugum(int deger){
+            this.deger = deger;
+            sol=null;
+            sag=null;
+        }
+    }
+    BSTDugum kok;
+
+    //AGAC OLUSTURMA
+    public BST(){
+        kok =null;
+    }
+
+    //Düğüm oluşturma
+    BSTDugum dugumOlustur(int deger)
+    {
+        return new BSTDugum(deger);
+    }
+
+
+    //ELEMAN EKLEME
+    //dugum = kok verilecek
+    BSTDugum ekle(BSTDugum dugum, int deger){
+        if(dugum == null)
+            return dugumOlustur(deger);
+
+
+        if(deger<dugum.deger)
+            dugum.sol = ekle(dugum.sol,deger);
+        
+        else if (deger> dugum.deger)
+            dugum.sag = ekle(dugum.sag,deger);
+    
+        return dugum;
+    }
+
+    //işlemi başlatan metot
+    void ekle(int deger){
+        kok=ekle(kok,deger);
+    }
+
+
+
+    //ELEMAN ARAMA -RECURSİVE
+    BSTDugum ara(BSTDugum dugum, int aranan){
+
+        if(dugum==null || dugum.deger == aranan){
+            return dugum;
+        }
+
+        if(aranan<dugum.deger)
+            return ara(dugum.sol,aranan);
+        
+        return ara(dugum.sag,aranan);
+    }
+
+
+
+    //ELEMAN ARAMA ITERATIVE
+    BSTDugum araDongu(int aranan){
+        BSTDugum aktif =kok;
+
+        while(aktif!=null){
+            if(aranan == aktif.deger){
+                return aktif;
+            }
+            else if(aranan<aktif.deger)
+            {
+                aktif=aktif.sol;
+            }
+            else
+                aktif = aktif.sag;
+        }
+
+        return null;
+    }
+
+
+
+    //MIN ELEMAN
+    BSTDugum min(BSTDugum dugum){
+        if(dugum==null)
+            return null;
+        
+        while(dugum.sol != null)
+            dugum = dugum.sol;
+        
+        return dugum;
+    }
+
+
+    //MAX ELEMAN 
+    BSTDugum max(BSTDugum dugum){
+        if(dugum==null)
+            return null;
+        
+        while(dugum.sag != null)
+            dugum=dugum.sag;
+
+        return dugum;
+    }
+
+
+    //ELEMAN SİLME
+
+    BSTDugum sil(BSTDugum dugum, int deger){
+        if(dugum==null)
+            return null;
+        
+        if(deger<dugum.deger)
+            dugum.sol = sil(dugum.sol,deger);
+        
+        else if(deger>dugum.deger)
+        {
+            dugum.sag=sil(dugum.sag,deger);
+        }
+
+        else{
+            //hiç çocuk yoksa
+            if(dugum.sol == null&&dugum.sag==null)
+                return null;
+            
+            //sadece sağ çocuk varsa
+            if(dugum.sol == null)
+                return dugum.sag;
+            
+            if(dugum.sag==null)
+                return dugum.sol;
+            
+            //iki çocuk varsa
+            /*kök yerine, sağ alt ağacındaki en küçük değeri getiriyoruz. */
+            BSTDugum minDugum = min(dugum.sag); //sağ ayağın en küçük değeri 
+            dugum.deger = minDugum.deger; //yeni kök
+            dugum.sag = sil(dugum.sag,minDugum.deger); //min değeri sil.
+
+
+        }
+        return dugum;
+    }
+    void sil(int deger){
+        kok=sil(kok,deger);
+    }
+
+
+
+
+    // INORDER SOL-KOK-SAG
+    void inorder(BSTDugum dugum){
+        if(dugum==null)
+        return;
+
+        inorder(dugum.sol;
+        System.out.print(dugum.deger + " ");
+        inorder(dugum.sag);
+    }
+
+
+    //ELEMAN SAYISI
+    int elemanSayisi(BSTDugum dugum){
+        if(dugum==null)
+            return 0;
+        
+        return 1 + 
+            elemanSayisi(dugum.sol)+
+            elemanSayisi(dugum.sag);
+
+    }
+
+    //YAPRAK SAYISI
+    //Yaprak olması için hem solu hem sağı null olmalı.
+    int yaprakSayisi(BSTDugum dugum){
+        if(dugum == null)
+            return 0;
+
+        if(dugum.sol == null && dugum.sag ==null)
+            return 1;
+        
+        return yaprakSayisi(dugum.sol) +
+                yaprakSayisi(dugum.sag);
+    }
+
+
+
+    //AĞAÇ YÜKSEKLİĞİ
+    int yukseklik(BSTDugum dugum){
+        if(dugum == null)
+            return 0;
+        
+        int solh = yukseklik(dugum.sol);
+        int sagh = yukseklik(dugum.sag);
+
+        return 1 + Math.max(solh,sagh);
+    }
+
+
+
+    //AĞACI TEMİZLE
+    void temizle(){
+        kok = null;
+    }
+
+    public static void main(String[args]){
+        BST agac = new BST();
+
+        agac.ekle(100);
+         agac.ekle(20);
+        agac.ekle(200);
+        agac.ekle(10);
+        agac.ekle(30);
+        agac.ekle(150);
+        agac.ekle(300);
+
+
+        
+        System.out.println("\nEleman sayisi: "
+                + agac.elemanSayisi(agac.kok));
+
+        System.out.println("Yaprak sayisi: "
+                + agac.yaprakSayisi(agac.kok));
+
+        System.out.println("Yukseklik: "
+                + agac.yukseklik(agac.kok));
+
+        System.out.println("En kucuk: "
+                + agac.min(agac.kok).deger);
+
+        System.out.println("En buyuk: "
+                + agac.max(agac.kok).deger);
+
+       
+        agac.sil(20);
+
+        System.out.print("Silme sonrasi: ");
+        agac.inorder(agac.kok);
+    }
+}
