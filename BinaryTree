@@ -13,7 +13,7 @@ class IkiliAgacDugumu{
   }
 }
 
-public class Main {
+public class Agac {
 
   IkiliAgacDugumu kok;
 
@@ -156,7 +156,7 @@ int elemanSayisi(IkiliAgacDugumu dugum){
 
 public static void main(String[] args)
 {
-  Main agac = new Main();
+  Agac agac = new Agac();
 
   agac.ekle(4);
         agac.ekle(6);
