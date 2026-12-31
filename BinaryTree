@@ -1,0 +1,68 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
+class IkiliAgacDugumu{
+  int veri;
+  IkiliAgacDugumu sol;
+  IkiliAgacDugumu sag;
+
+  public IkiliAgacDugumu(int veri){
+  this.veri = veri;
+  this.sol = null;
+  this.sag=null;
+  }
+}
+
+public class Main {
+
+  IkiliAgacDugumu kok;
+
+
+
+//1.DÜĞÜM OLUŞTUR
+
+IkiliAgacDugumu dugumOlustur(int veri){
+  return new IkiliAgacDugumu(veri);
+}
+
+
+//2. AGACA SEVİYE SIRALI ELEMAN EKLEME
+
+void ekle(int veri){
+  IkiliAgacDugumu yeni = dugumOlustur(veri);
+
+  if(kok==null)
+  {
+  kok=yeni;
+  return;
+  }
+
+//kuyruk-kuyrukta hangi tür eleman tutulacak-kuyruğu uygulayan sınıf
+Queue<IkiliAgacDugumu> kuyruk = new LinkedList<>();
+kuyruk.add(kok);
+
+while(!kuyruk.isEmpty())
+{
+//kuyruğun başındaki elemanı çıkarır ve geri döndürür : poll
+  IkiliAgacDugumu aktif = kuyruk.poll();
+
+  if(aktif.sol == null){
+  aktif.sol = yeni;
+  return;
+  }
+  else{
+  kuyruk.add(aktif.sol);
+  }
+
+  if(aktif.sag == null)
+  {
+  aktif.sag = yeni;
+  return;
+  }
+  else{
+  kuyruk.add(aktif.sag);
+  }
+}
+}
+}
+  
