@@ -66,3 +66,119 @@ while(!kuyruk.isEmpty())
 }
 }
   
+
+//PREORDER (KOK-SOL-SAG)
+void preorder(IkiliAgacDugumu dugum){
+  if(dugum == null)
+    return;
+
+  System.out.print(dugum.veri + " ");
+  preorder(dugum.sol);
+  preorder(dugum.sag);
+}
+
+//INORDER (SOL-KOK-SAG)
+
+void inorder(IkiliAgacDugumu dugum){
+  if(dugum==null)
+    return;
+
+    inorder(dugum.sol);
+    System.out.print(dugum.veri + " ");
+    inorder.(dugum.sag);
+}
+
+
+
+//POSTORDER (SOL-SAG-KOK)
+
+void postorder(IkiliAgacDugumu dugum){
+if(dugum==null)
+  return;
+
+  postorder(dugum.sol);
+  postorder(dugum.sag);
+  System.out.print(dugum.veri + " ");
+}
+
+
+
+//SEVİYE SIRALI YAZDIRMA
+void seviyeYazdir(){
+  if(kok == null)
+  return;
+
+  Queue<IkiliAgacDugumu> kuyruk = new LinkedList<>();
+  kuyruk.add(kok);
+
+  while.(!kuyruk.isEmpty())
+  {
+  IkiliAgacDugumu aktif = kuyruk.poll();
+
+  System.out.print(aktif.veri + " ");
+
+  if(aktif.sol != null)
+    kuyruk.add(aktif.sol);
+
+  if(aktif.sag != null)
+    kuyruk.add(aktif.sag);
+  }
+
+}
+
+
+
+//ELEMAN ARAMA
+
+boolean ara(IkiliAgacDugumu dugum, int aranan){
+  if(dugum == null)
+  return false;
+
+  if(dugum.veri == aranan)
+  return true;
+
+  return ara(dugum.sol, aranan) || ara(dugum.sag, aranan);
+}
+
+
+//ELEMAN SAYISI
+
+int elemanSayisi(IkiliAgacDugumu dugum){
+  if (dugum == null)
+    return 0;
+
+  return 1 + 
+    elemanSayisi(dugum.sol) +
+    elemanSayisi(dugum.sag);
+}
+
+
+
+public static void main(String[] args)
+{
+  Main agac = new Main();
+
+  agac.ekle(4);
+        agac.ekle(6);
+        agac.ekle(12);
+        agac.ekle(45);
+        agac.ekle(7);
+        agac.ekle(1);
+  
+ System.out.println("Preorder:");
+        agac.preorder(agac.kok);
+
+        System.out.println("\nInorder:");
+        agac.inorder(agac.kok);
+
+        System.out.println("\nPostorder:");
+        agac.postorder(agac.kok);
+
+        System.out.println("\nSeviye sirali:");
+        agac.seviyeYazdir();
+
+        System.out.println("\nEleman sayisi: "
+                + agac.elemanSayisi(agac.kok));
+
+    }
+}
